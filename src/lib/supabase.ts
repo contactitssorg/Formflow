@@ -1,7 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
-const url = import.meta.env.VITE_SUPABASE_URL as string;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const url =
+  (import.meta.env.VITE_SUPABASE_URL as string) || 'https://rxmcsutmvpshotgjzauf.supabase.co';
+const anonKey =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string) ||
+  'sb_publishable_M6OYtR-DfG_gy_LOZuoQ4g__cbW7ixf';
 
 export const configMissing = !url || !anonKey;
 if (configMissing) console.error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY');
