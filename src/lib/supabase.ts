@@ -12,6 +12,12 @@ if (configMissing) console.error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANO
 // Placeholders keep the app from crashing on load; main.tsx shows a setup message instead.
 export const supabase = createClient(url || 'http://localhost', anonKey || 'missing-key');
 
+// Used by the public form page: never carries a logged-in user's session, so visitors
+// (including logged-in creators) are always treated as anonymous.
+export const publicSupabase = createClient(url || 'http://localhost', anonKey || 'missing-key', {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'formflow-public' },
+});
+
 /** Extracts a readable message from a supabase.functions.invoke error. */
 export async function functionError(error: unknown): Promise<string> {
   const ctx = (error as { context?: Response })?.context;

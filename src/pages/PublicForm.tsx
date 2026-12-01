@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Loader2, Workflow } from 'lucide-react';
 import { toast } from 'sonner';
 import FieldRenderer from '../components/FieldRenderer';
-import { functionError, supabase } from '../lib/supabase';
+import { functionError, publicSupabase as supabase } from '../lib/supabase';
 import type { AnswerValue, FieldRow, FormRow } from '../lib/types';
 import { validateAnswer, validateFile } from '../lib/validate';
 
